@@ -52,10 +52,10 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 12 de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
 
 ## Reflexão final
 
 - **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que foi mais difícil:** (A minha maior dificuldade foi não saber onde estava ocorrendo erros e assim acarretou em diversos erros!!)
+- **O que eu faria diferente:** (Tentaria melhorar o jeito como realizei a atividade )
