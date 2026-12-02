@@ -7,6 +7,7 @@ const logger = require("./middlewares/logger");
 const rotaNaoEncontrada = require("./middlewares/rotaNaoEncontrada");
 const tratarErros = require("./middlewares/tratarErros");
 
+
 const app = express();
 const PORTA = process.env.PORT || 3000;
 
