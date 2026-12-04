@@ -50,7 +50,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 **Quadro no fim:**
 
-![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
+![Quadro no fim do Sprint 2]
 
 **Placar do `npm run conferir`:** Sprint 1: 12 de 14 · Sprint 2:  de 8 · Bônus:  de 5
 
