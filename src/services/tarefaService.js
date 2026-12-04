@@ -2,92 +2,89 @@
 
 const { db } = require("../config/db");
 
-// Os unicos valores aceitos (use na validacao):
 const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
 // H1+ B1 - Listar tarefas & filtros 
 async function listarTarefas(filtros) {
-const [linhas] = await db.query("SELECT * FROM tarefas");
-let resultado = linhas;
-if (filtros.status) {
-resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
-}
-if (filtros.prioridade) {
-resultado = resultado.filter(
-(tarefa) => tarefa.prioridade === filtros.prioridade,
-);
-}
-return resultado;
-}
-// H2 - Buscar tarefas por id
-async function buscarTarefaPorId(id) {
-const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [
-id,
-]);
-return linhas[0];
-}
-// H3 - Criar tarefas
-async function criarTarefa(dados) {
-const [resultado] = await db.query(
-"INSERT INTO tarefas (titulo, prioridade, status) VALUES (?, ?, ?)",
-[dados.titulo, dados.prioridade, dados.status],
-);
-return await buscarTarefaPorId(resultado.insertId);
-}
-async function atualizarTarefa(id, dados) {
-const [resultado] = await db.query(
-"UPDATE tarefas SET titulo = ?, prioridade = ?, status = ? WHERE id = ?",
-[dados.titulo, dados.prioridade, dados.status, id]
-);
-if (resultado.affectedRows === 0) return null;
-return await buscarTarefaPorId(id);
-}
-async function atualizarParcialTarefa(id, dados) {
-const tarefa = await buscarTarefaPorId(id);
-if (!tarefa) return 0;
-if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
-if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
-if (dados.status !== undefined) tarefa.status = dados.status;
-return await atualizarTarefa(id, tarefa);
-} 
-async function deletarTarefa(id) {
-const [resultado] = await db.query("DELETE FROM tarefas WHERE id = ?", [id]);
-return resultado.affectedRows > 0;
-}
-function validarTarefa(dados, completo) {
-if (!dados) return "Envie os dados da tarefa em JSON";
-if (completo && !dados.titulo) return "O titulo e obrigatorio";
-if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
-if (completo && !dados.status) return "O status e obrigatorio";
-if (
-dados.prioridade !== undefined &&
-!PRIORIDADES.includes(dados.prioridade)
-) {
-return "A prioridade deve ser baixa, media ou alta";
-}
-if (dados.status !== undefined && !PRIORIDADES.includes(dados.status)) {
-return "O status deve ser a_fazer, fazendo ou feita";
-}
-return null;
-}
-// H6- Validação dos dados
-function validarTarefa(dados, completo) {
-if (!dados) return "Envie os dados da tarefa em JSON";
-if (completo && !dados.titulo) return "O titulo e obrigatorio";
-if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
-if (completo && !dados.status) return "O status e obrigatorio";
-if (
-dados.prioridade !== undefined &&
-!PRIORIDADES.includes(dados.prioridade)
-) {
-return "A prioridade deve ser baixa, media ou alta";
-}
-if (dados.status !== undefined && !STATUS.includes(dados.status)) {
-return "O status deve ser a_fazer, fazendo ou feita";
-}
-return null;
+  const [linhas] = await db.query("SELECT * FROM tarefas");
+  let resultado = linhas;
+  if (filtros.status) {
+    resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
+  }
+  if (filtros.prioridade) {
+    resultado = resultado.filter(
+      (tarefa) => tarefa.prioridade === filtros.prioridade,
+    );
+  }
+  return resultado;
 }
 
-module.exports = { listarTarefas, buscarTarefaPorId, criarTarefa, atualizarTarefa, atualizarParcialTarefa, deletarTarefa, validarTarefa};
+// H2 - Buscar tarefas por id
+async function buscarTarefaPorId(id) {
+  const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [
+    id,
+  ]);
+  return linhas[0];
+}
+
+// H3 - Criar tarefas
+async function criarTarefa(dados) {
+  const [resultado] = await db.query(
+    "INSERT INTO tarefas (titulo, prioridade, status) VALUES (?, ?, ?)",
+    [dados.titulo, dados.prioridade, dados.status],
+  );
+  return await buscarTarefaPorId(resultado.insertId);
+}
+
+async function atualizarTarefa(id, dados) {
+  const [resultado] = await db.query(
+    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ? WHERE id = ?",
+    [dados.titulo, dados.prioridade, dados.status, id]
+  );
+  if (resultado.affectedRows === 0) return null;
+  return await buscarTarefaPorId(id);
+}
+
+async function atualizarParcialTarefa(id, dados) {
+  const tarefa = await buscarTarefaPorId(id);
+  if (!tarefa) return null;
+  if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
+  if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
+  if (dados.status !== undefined) tarefa.status = dados.status;
+  return await atualizarTarefa(id, tarefa);
+} 
+
+async function deletarTarefa(id) {
+  const [resultado] = await db.query("DELETE FROM tarefas WHERE id = ?", [id]);
+  return resultado.affectedRows > 0;
+}
+
+// H6 - Validação dos dados
+function validarTarefa(dados, completo) {
+  if (!dados) return "Envie os dados da tarefa em JSON";
+  if (completo && !dados.titulo) return "O titulo e obrigatorio";
+  if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
+  if (completo && !dados.status) return "O status e obrigatorio";
+  if (
+    dados.prioridade !== undefined &&
+    !PRIORIDADES.includes(dados.prioridade)
+  ) {
+    return "A prioridade deve ser baixa, media ou alta";
+  }
+  if (dados.status !== undefined && !STATUS.includes(dados.status)) {
+    return "O status deve ser a_fazer, fazendo ou feita";
+  }
+  return null;
+}
+
+module.exports = {
+  listarTarefas,
+  buscarTarefaPorId,
+  criarTarefa,
+  atualizarTarefa,
+  atualizarParcialTarefa,
+  deletarTarefa,
+  validarTarefa
+};
 

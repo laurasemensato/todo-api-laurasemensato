@@ -26,14 +26,46 @@ dados.nome,
 ]);
 return await buscarCategoriaPorId(resultado.insertId);
 }
+
+async function atualizar(req, res, next) {
+  try {
+    const erro = categoriaService.validarCategoria(req.body);
+    if (erro) {
+      return res.status(400).json({ erro });
+    }
+    const atualizada = await categoriaService.atualizarCategoria(
+      req.params.id,
+      req.body
+    );
+    if (!atualizada) {
+      return res.status(404).json({ erro: "Categoria nao encontrada" });
+    }
+    res.status(200).json(atualizada);
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function deletarCategoria(id) {
 const [resultado] = await db.query("DELETE FROM categorias WHERE id = ?", [id]);
 return resultado.affectedRows > 0;
 }
+async function atualizarCategoria(id, dados) {
+    const [resultado] = await db.query(
+        "UPDATE categorias SET nome = ? WHERE id = ?",
+        [dados.nome, id]
+    );
+    if (resultado.affectedRows === 0) return null;
+    return await buscarCategoriaPorId(id);
+}
+
 module.exports = {
 validarCategoria,
 listarCategorias,
 buscarCategoriaPorId,
+atualizarCategoria,
 criarCategoria,
+atualizar,
 deletarCategoria,
+atualizarCategoria
 };
